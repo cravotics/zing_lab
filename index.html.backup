@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zing - The Future of Identity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        zinc: {
+                            850: '#1f1f22',
+                            900: '#18181b',
+                            950: '#09090b',
+                        }
+                    },
+                    animation: {
+                        'reveal-up': 'revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'shimmer': 'shimmer 8s infinite linear',
+                        'metallic-shift': 'metallicShift 15s ease infinite alternate',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blink-fast': 'blink 0.5s step-end infinite',
+                    },
+                    keyframes: {
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        },
+                        metallicShift: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '100%': { backgroundPosition: '100% 50%' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.3' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000;
+            color: #d4d4d8;
+            overflow-x: hidden;
+        }
+
+        /* Global Background */
+        .silver-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000 90%);
+        }
+
+        /* Card Texture */
+        .card-texture {
+            background: #0a0a0a;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E"), linear-gradient(135deg, #1f1f22 0%, #000 100%);
+        }
+
+        /* Interactive Card - LARGER SIZE */
+        .card-body {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+            width: 400px;
+            height: 252px;
+        }
+
+        @media (min-width: 640px) {
+            .card-body {
+                width: 470px;
+                height: 296px;
+            }
+        }
+
+        .card-body:hover {
+            transform: translateY(-5px) scale(1.02) rotateX(2deg);
+            box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+        }
+
+        .logo-shimmer {
+            background: linear-gradient(90deg, #888 0%, #fff 40%, #e4e4e7 50%, #fff 60%, #888 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        .sensor-ring {
+            background: conic-gradient(from 180deg at 50% 50%, #27272a 0deg, #000 180deg, #27272a 360deg);
+            box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        #sensor-surface {
+            background: radial-gradient(circle at 30% 30%, #1f1f22, #000);
+            transition: background 0.3s;
+        }
+
+        .sensor-active #sensor-surface {
+            background: radial-gradient(circle at 50% 50%, #2d2d30, #000);
+            box-shadow: inset 0 0 15px #000;
+        }
+
+        .e-ink-container {
+            background: #000;
+            border-radius: 4px;
+            padding: 1px;
+            border: 1px solid #1f1f22;
+        }
+
+        .e-ink-screen {
+            background-color: #d4d4d8;
+            color: #111;
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.03) 45%, transparent 55%);
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        .refreshing {
+            animation: eInkRefresh 0.6s steps(1);
+        }
+
+        @keyframes eInkRefresh {
+            0% {
+                filter: invert(0);
+            }
+
+            30% {
+                filter: invert(1);
+            }
+
+            60% {
+                filter: invert(0);
+            }
+
+            80% {
+                filter: invert(1);
+            }
+
+            100% {
+                filter: invert(0);
+            }
+        }
+
+        .led-blue {
+            background-color: #3b82f6;
+            box-shadow: 0 0 6px #3b82f6, 0 0 12px #2563eb;
+        }
+
+        .led-yellow {
+            background-color: #eab308;
+            box-shadow: 0 0 6px #eab308;
+        }
+
+        .led-off {
+            background-color: #18181b;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 1);
+            border: 1px solid #27272a;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: translateY(-100%);
+            display: none;
+            mix-blend-mode: overlay;
+        }
+
+        .scanning .scan-line {
+            display: block;
+            animation: scanMove 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes scanMove {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .dock-panel {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .scenario-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .scenario-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .scenario-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+            border-color: white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .section-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .feature-spotlight {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 4rem;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-spotlight img {
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+
+        .feature-spotlight:hover img {
+            opacity: 1;
+        }
+
+        .feature-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: white;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 220px;
+            background: #0f0f0f;
+            border: 1px solid #222;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-placeholder:hover img {
+            opacity: 1;
+        }
+
+        .image-placeholder:hover {
+            border-color: #444;
+            transform: scale(1.02);
+        }
+
+        .problem-card {
+            background: rgba(20, 20, 20, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            background: rgba(30, 30, 30, 0.6);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .badge-problem {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .badge-solution {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-white/20 selection:text-white">
+
+    <div class="silver-bg"></div>
+
+    <!-- SECTION 1: VIDEO HERO -->
+    <section class="relative w-full h-screen bg-black overflow-hidden">
+        <!-- Video Background -->
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-90"
+            style="object-position: center top;">
+            <source src="img/Project_Video_Generation_For_Website.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <!-- Logo Overlay (Top Left) with Silver Shimmer -->
+        <div class="absolute top-8 left-8 z-20">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
+                <span class="logo-shimmer">ZING</span>
+            </h1>
+            <p class="text-xs text-zinc-400 uppercase tracking-widest mt-1">One Card. Infinite Access.</p>
+        </div>
+
+        if (data.type === 'payment') {
+        innerHTML = `<div class="flex flex-col items-center w-full text-center"><span
+                class="text-[9px] font-bold uppercase tracking-wide truncate w-full mb-1">${data.line1}</span>
+            <div class="border border-black px-1 rounded mb-1"><span class="text-[8px] font-bold">PAY</span></div><span
+                class="text-[10px] font-mono font-bold border-t border-zinc-400 pt-1 w-full">${data.line3}</span>
+        </div>`;
+        } else if (data.type === 'access') {
+        innerHTML = `<div class="flex flex-col items-center w-full text-center"><span
+                class="text-[7px] font-bold tracking-tight uppercase text-zinc-600 mb-0.5">${data.line1}</span>
+            <div class="text-[10px] font-black my-0 text-zinc-900 leading-tight uppercase mb-1">${data.line2}</div>
+            <div class="bg-black text-white text-[7px] px-1.5 py-0.5 rounded-sm uppercase tracking-wider">${data.line3}
+            </div>
+        </div>`;
+        } else {
+        innerHTML = `<div class="flex flex-col items-center w-full text-center gap-0.5">
+            <div class="flex items-center gap-1 mb-1">
+                <div class="w-1 h-1 bg-black rounded-full"></div><span
+                    class="text-[8px] font-bold tracking-tight uppercase">${data.line1}</span>
+                <div class="w-1 h-1 bg-black rounded-full"></div>
+            </div><span class="text-[12px] font-mono font-bold uppercase leading-none">${data.line2}</span><span
+                class="text-[7px] uppercase mt-1 tracking-widest text-zinc-600">${data.line3}</span>
+        </div>`;
+        }
+        updateScreen(innerHTML);
+        }
+
+        function updateScreen(htmlContent) {
+        screen.classList.add('refreshing');
+        setTimeout(() => { content.innerHTML = htmlContent; setTimeout(() => { screen.classList.remove('refreshing'); },
+        300); }, 300);
+        }
+
+        resetCard();
+        </script>
+</body>
+
+</html>

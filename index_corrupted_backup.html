@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zing - The Future of Identity</title>
+    <meta name="description"
+        content="Zing - One universal smart card replacing all your cards. NFC-enabled access for payments, vehicles, offices, and more.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: { zinc: { 850: '#1f1f22', 900: '#18181b', 950: '#09090b' } },
+                }
+
+        body {
+            background - color: #000;
+            color: #d4d4d8;
+            overflow - x: hidden;
+        }
+
+        .silver - bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100 %;
+            height: 100 %;
+            z - index: -1;
+            background: radial - gradient(circle at 50 % 50 %, #0a0a0a 0 %, #000 90 %);
+        }
+
+        /* ALPHA CARD */
+        .card - texture {
+            background: #0a0a0a;
+            background - image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E"), linear - gradient(135deg, #1f1f22 0 %, #000 100 %);
+        }
+
+        .card - body {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box - shadow: 0 25px 50px - 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            transition: transform 0.5s cubic - bezier(0.2, 0.8, 0.2, 1), box - shadow 0.5s ease;
+            width: 400px;
+            height: 252px;
+        }
+
+        @media(min - width: 640px) {
+            .card - body {
+                width: 470px;
+                height: 296px;
+            }
+        }
+
+        .card - body:hover {
+            transform: translateY(-5px) scale(1.02) rotateX(2deg);
+            box - shadow: 0 35px 70px - 15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+        }
+
+        /* CARBON CARD - 3D THICK DESIGN */
+        .carbon - fiber {
+            background - color: #111;
+            background - image: linear - gradient(45deg, #1a1a1a 25 %, transparent 25 %, transparent 75 %, #1a1a1a 75 %, #1a1a1a), linear - gradient(45deg, #1a1a1a 25 %, transparent 25 %, transparent 75 %, #1a1a1a 75 %, #1a1a1a);
+            background - size: 8px 8px;
+            background - position: 0 0, 4px 4px;
+            box - shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .card - split - design {
+            background: linear - gradient(to bottom, #080808 45 %, #151515 45 %);
+            position: relative;
+            overflow: hidden;
+            border - radius: 18px;
+            box - shadow: 0 30px 60px - 15px rgba(0, 0, 0, 0.95), 0 8px 25px - 8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card - split - design:hover {
+            transform: translateY(-8px) rotateX(5deg) scale(1.02);
+            box - shadow: 0 40px 80px - 20px rgba(0, 0, 0, 0.98), 0 12px 35px - 10px rgba(0, 0, 0, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .card - split - design::before {
+            content: '';
+            position: absolute;
+            top: 45 %;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background - image: linear - gradient(45deg, rgba(255, 255, 255, 0.03) 25 %, transparent 25 %, transparent 75 %, rgba(255, 255, 255, 0.03) 75 %), linear - gradient(45deg, rgba(255, 255, 255, 0.03) 25 %, transparent 25 %, transparent 75 %, rgba(255, 255, 255, 0.03) 75 %);
+            background - size: 6px 6px;
+            background - position: 0 0, 3px 3px;
+        }
+
+        .card - split - design::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border - radius: 18px;
+            box - shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+            pointer - events: none;
+        }
+
+        .card - screen {
+            height: 45 %;
+            background: #080808;
+            border - bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            display: flex;
+            align - items: center;
+            justify - content: center;
+            background - image: radial - gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background - size: 3px 3px;
+        }
+
+        .card - bottom {
+            height: 55 %;
+            position: relative;
+            display: flex;
+            flex - direction: column;
+            justify - content: center;
+            align - items: center;
+        }
+
+        .sensor - pad {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: #000;
+            border: 1px solid #333;
+            border - radius: 8px;
+            display: flex;
+            justify - content: center;
+            align - items: center;
+            box - shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .sensor - dots {
+            width: 16px;
+            height: 16px;
+            background - image: radial - gradient(#22c55e 1.5px, transparent 1.5px);
+            background - size: 4px 4px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .sensor - pad: active.sensor - dots,
+        .sensor - active.sensor - dots {
+            opacity: 1;
+            filter: drop - shadow(0 0 2px #22c55e);
+        }
+
+        .sensor - led {
+            position: absolute;
+            bottom: 2px;
+            left: 20 %;
+            width: 60 %;
+            height: 2px;
+            background: #22c55e;
+            box - shadow: 0 0 5px #22c55e;
+            border - radius: 2px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .sensor - active.sensor - led {
+            opacity: 1;
+        }
+
+        .card - logo {
+            color: white;
+            font - weight: 700;
+            font - size: 1.2rem;
+            letter - spacing: -0.02em;
+            display: flex;
+            flex - direction: column;
+            align - items: center;
+            gap: 4px;
+        }
+
+        .logo - shimmer {
+            background: linear - gradient(90deg, #888 0 %, #fff 40 %, #e4e4e7 50 %, #fff 60 %, #888 100 %);
+            background - size: 200 % auto;
+            background - clip: text;
+            -webkit - background - clip: text;
+            -webkit - text - fill - color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        .sensor - ring {
+            background: conic - gradient(from 180deg at 50 % 50 %, #27272a 0deg, #000 180deg, #27272a 360deg);
+            box - shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        #sensor - surface {
+            background: radial - gradient(circle at 30 % 30 %, #1f1f22, #000);
+            transition: background 0.3s;
+        }
+
+        .sensor - active #sensor - surface {
+            background: radial - gradient(circle at 50 % 50 %, #2d2d30, #000);
+            box - shadow: inset 0 0 15px #000;
+        }
+
+        .e - ink - container {
+            background: #000;
+            border - radius: 4px;
+            padding: 1px;
+            border: 1px solid #1f1f22;
+        }
+
+        .e - ink - screen {
+            background - color: #d4d4d8;
+            color: #111;
+            position: relative;
+            background - image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            width: 144px;
+            height: 72px;
+            border - radius: 2px;
+            display: flex;
+            flex - direction: column;
+            align - items: center;
+            justify - content: center;
+            text - align: center;
+            overflow: hidden;
+        }
+
+        @media(min - width: 640px) {
+            .e - ink - screen {
+                width: 176px;
+                height: 88px;
+            }
+        }
+
+        .card - glare {
+            position: absolute;
+            inset: 0;
+            background: linear - gradient(120deg, transparent 35 %, rgba(255, 255, 255, 0.03) 45 %, transparent 55 %);
+            pointer - events: none;
+            mix - blend - mode: overlay;
+        }
+
+        .refreshing {
+            animation: eInkRefresh 0.6s steps(1);
+        }
+
+        @keyframes eInkRefresh {
+            0 % {
+                filter: invert(0);
+            }
+
+            30 % {
+                filter: invert(1);
+            }
+
+            60 % {
+                filter: invert(0);
+            }
+
+            80 % {
+                filter: invert(1);
+            }
+
+            100 % {
+                filter: invert(0);
+            }
+        }
+
+        .led - blue {
+            background - color: #3b82f6;
+            box - shadow: 0 0 6px #3b82f6, 0 0 12px #2563eb;
+        }
+
+        .led - yellow {
+            background - color: #eab308;
+            box - shadow: 0 0 6px #eab308;
+        }
+
+        .led - off {
+            background - color: #18181b;
+            box - shadow: inset 0 1px 2px rgba(0, 0, 0, 1);
+            border: 1px solid #27272a;
+        }
+
+        .scan - line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100 %;
+            height: 100 %;
+            background: linear - gradient(to bottom, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: translateY(-100 %);
+            display: none;
+            mix - blend - mode: overlay;
+        }
+
+        .scanning.scan - line {
+            display: block;
+            animation: scanMove 1.5s cubic - bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes scanMove {
+            0 % {
+                transform: translateY(-100 %);
+            }
+
+            100 % {
+                transform: translateY(100 %);
+            }
+        }
+
+        .dock - panel {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop - filter: blur(20px);
+            -webkit - backdrop - filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box - shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .scenario - btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .scenario - btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border - color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .scenario - btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+            border - color: white;
+            box - shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .scenario - btn:disabled {
+            opacity: 0.3;
+            cursor: not - allowed;
+        }
+
+        .model - toggle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s;
+        }
+
+        .model - toggle.selected {
+            background: rgba(34, 197, 94, 0.2);
+            border - color: #22c55e;
+            color: #22c55e;
+            box - shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+        }
+
+        .section - container {
+            min - height: 100vh;
+            display: flex;
+            flex - direction: column;
+            justify - content: center;
+            align - items: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        /* 3D ROADMAP */
+        .roadmap - 3d {
+            perspective: 1500px;
+            position: relative;
+        }
+
+        .timeline - track {
+            position: absolute;
+            left: 50 %;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear - gradient(180deg, #3b82f6, #22c55e, #f59e0b);
+            transform - style: preserve - 3d;
+            box - shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .timeline - item {
+            position: relative;
+            transform - style: preserve - 3d;
+            transition: all 0.4s ease;
+        }
+
+        .timeline - item:hover {
+            transform: translateZ(30px) scale(1.02);
+        }
+
+        .timeline - dot {
+            position: absolute;
+            left: 50 %;
+            transform: translateX(-50 %);
+            width: 20px;
+            height: 20px;
+            border - radius: 50 %;
+            z - index: 10;
+            box - shadow: 0 0 20px currentColor;
+        }
+
+        .timeline - dot.active {
+            animation: float 3s ease -in -out infinite;
+        }
+
+        .timeline - content {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop - filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border - radius: 12px;
+            padding: 1.5rem;
+            box - shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature - spotlight {
+            width: 100 %;
+            max - width: 1000px;
+            margin - top: 4rem;
+            border - radius: 24px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box - shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature - spotlight video {
+            width: 100 %;
+            height: auto;
+            display: block;
+            opacity: 0.9;
+            transition: opacity 0.5s ease;
+        }
+
+        .feature - spotlight:hover video {
+            opacity: 1;
+        }
+
+        .feature - caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100 %;
+            padding: 2rem;
+            background: linear - gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: white;
+        }
+
+        .image - placeholder {
+            width: 100 %;
+            height: 220px;
+            background: #0f0f0f;
+            border: 1px solid #222;
+            border - radius: 16px;
+            display: flex;
+            align - items: center;
+            justify - content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .image - placeholder img {
+            width: 100 %;
+            height: 100 %;
+            object - fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .image - placeholder:hover img {
+            opacity: 1;
+        }
+
+        .image - placeholder:hover {
+            border - color: #444;
+            transform: scale(1.02);
+        }
+
+        .problem - card {
+            background: rgba(20, 20, 20, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border - radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .problem - card:hover {
+            background: rgba(30, 30, 30, 0.6);
+            border - color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .badge {
+            font - size: 10px;
+            padding: 4px 8px;
+            border - radius: 4px;
+            text - transform: uppercase;
+            letter - spacing: 0.1em;
+            font - weight: 600;
+        }
+
+        .badge - problem {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .badge - solution {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+    </style >
+</head >
+
+            <body class="antialiased selection:bg-white/20 selection:text-white">
+                <div class="silver-bg"></div>
+
+    <!-- VIDEO HERO -->
+                <section class="relative w-full h-screen bg-black overflow-hidden">
+                    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-90"
+                        style="object-position: center top;">
+                        <source src="img/Project_Video_Generation_For_Website.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute top-8 left-8 z-20">
+                        <h1 class="text-4xl md:text-5xl font-bold tracking-tight"><span class="logo-shimmer">ZING</span></h1>
+                        <p class="text-xs text-zinc-400 uppercase tracking-widest mt-1">One Card. Infinite Access.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none">
+                    </div>
+                </section>
+
+                <!-- INTERACTIVE DEMO -->
+                <section class="section-container border-t border-zinc-900">
+                    <div class="text-center mb-6">
+                        <h2 class="text-xl font-light text-zinc-400">Interactive Demo</h2>
+                        <p class="text-sm text-zinc-500 mt-3 max-w-lg mx-auto">Select a card model, choose a scenario, and tap the
+                            sensor</p>
+                    </div>
+
+                    <!-- MODEL SELECTOR -->
+                    <div class="flex gap-3 mb-8">
+                        <button onclick="switchModel('alpha')" id="model-alpha"
+                            class="model-toggle selected px-6 py-3 rounded-xl font-medium text-sm uppercase tracking-wider">
+                            <div class="font-bold">Alpha Series</div>
+                            <div class="text-[10px] opacity-70">Base Model</div>
+                        </button>
+                        <button onclick="switchModel('carbon')" id="model-carbon"
+                            class="model-toggle px-6 py-3 rounded-xl font-medium text-sm uppercase tracking-wider">
+                            <div class="font-bold">Carbon Series</div>
+                            <div class="text-[10px] opacity-70">Premium + Photo ID</div>
+                        </button>
+                    </div>
+
+                    <!-- ALPHA CARD -->
+                    <div id="alpha-card" class="perspective-1000 mb-8">
+                        <div
+                            class="card-body card-texture relative rounded-[14px] p-5 sm:p-6 flex flex-col justify-between select-none overflow-hidden group">
+                            <div class="card-glare"></div>
+                            <div class="flex justify-between items-start z-10">
+                                <span class="text-2xl sm:text-3xl font-normal tracking-tight text-white/90">Zing</span>
+                                <div
+                                    class="w-12 h-9 sm:w-14 sm:h-11 bg-[#d4a017]/10 rounded border border-[#d4a017]/30 flex items-center justify-center overflow-hidden relative">
+                                    <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-[1px] bg-[#d4a017]/10">
+                                        <div class="border-r border-b border-[#d4a017]/20"></div>
+                                        <div class="border-b border-[#d4a017]/20"></div>
+                                        <div class="border-r border-[#d4a017]/20"></div>
+                                        <div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center mt-2 z-10 px-1">
+                                <div class="e-ink-container">
+                                    <div id="e-ink-alpha" class="e-ink-screen">
+                                        <div id="screen-content-alpha"
+                                            class="flex flex-col items-center justify-center h-full w-full font-mono transition-opacity duration-200">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="relative group cursor-pointer -mr-2 sm:mr-0" id="sensor-container-alpha"
+                                    onclick="handleTouch('alpha')">
+                                    <div
+                                        class="sensor-ring w-16 h-16 sm:w-19 sm:h-19 rounded-full flex items-center justify-center border border-black/80 transition-transform active:scale-95 duration-200">
+                                        <div id="sensor-surface-alpha"
+                                            class="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center overflow-hidden relative border border-white/5">
+                                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-zinc-700 transition-colors duration-500"
+                                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                    d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.131A8 8 0 008 3a8 8 0 00-8 8 9.963 9.963 0 00.563 3.328M15 15a6 6 0 10-12 0 6 6 0 0012 0z">
+                                                </path>
+                                            </svg>
+                                            <div class="scan-line"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-end z-10">
+                                <div class="text-[11px] sm:text-[13px] text-zinc-600 font-mono tracking-[0.2em] opacity-60">8842
+                                </div>
+                                <div id="led-alpha"
+                                    class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full led-off transition-all duration-300 mr-1 mb-1">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARBON CARD -->
+                    <div id="carbon-card" class="perspective-1000 mb-8 hidden" style="perspective: 1200px;">
+                        <div class="card-body card-split-design" style="width: 400px; height: 252px; transform-style: preserve-3d;">
+                            <div class="card-screen">
+                                <div
+                                    class="absolute top-4 left-4 w-8 h-6 bg-gradient-to-br from-zinc-400 to-zinc-600 rounded flex items-center justify-center opacity-80">
+                                    <div class="w-full h-[1px] bg-black/30 absolute top-1/3"></div>
+                                    <div class="w-full h-[1px] bg-black/30 absolute top-2/3"></div>
+                                    <div class="h-full w-[1px] bg-black/30 absolute left-1/3"></div>
+                                </div>
+                                <div id="screen-content-carbon" class="text-center transition-all duration-300">
+                                    <h3 class="text-white font-medium tracking-wide text-lg">Zing Wallet</h3>
+                                    <p class="text-[10px] text-green-400 uppercase tracking-wider animate-pulse">- Active -</p>
+                                </div>
+                            </div>
+                            <div class="card-bottom carbon-fiber">
+                                <div class="card-logo">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3" class="text-zinc-300">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                                    </svg>
+                                    <span class="text-sm font-semibold text-zinc-300 tracking-wide">Zing Wallet</span>
+                                </div>
+                                <div id="sensor-container-carbon" class="sensor-pad" onclick="handleTouch('carbon')">
+                                    <div class="sensor-dots"></div>
+                                    <div class="sensor-led"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCENARIO SELECTOR -->
+                    <div class="dock-panel rounded-3xl p-3 w-full max-w-2xl">
+                        <div class="flex items-center justify-between px-5 py-3 border-b border-white/5 mb-3">
+                            <span class="text-sm font-mono text-zinc-400 uppercase tracking-widest">Scenario Deck</span>
+                            <div class="flex gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                            </div>
+                        </div>
+                        <div id="scenario-grid" class="grid grid-cols-4 gap-3 p-2">
+                            <button onclick="selectScenario('coffee')" id="btn-coffee"
+                                class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group active"><span
+                                    class="text-2xl grayscale group-hover:grayscale-0 transition">☕</span><span
+                                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Cafe</span></button>
+                            <button onclick="selectScenario('tesla')" id="btn-tesla"
+                                class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group"><span
+                                    class="text-2xl grayscale group-hover:grayscale-0 transition">🚗</span><span
+                                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Auto</span></button>
+                            <button onclick="selectScenario('office')" id="btn-office"
+                                class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group"><span
+                                    class="text-2xl grayscale group-hover:grayscale-0 transition">🏢</span><span
+                                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Work</span></button>
+                            <button onclick="selectScenario('airport')" id="btn-airport"
+                                class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group"><span
+                                    class="text-2xl grayscale group-hover:grayscale-0 transition">✈️</span><span
+                                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Travel</span></button>
+                            <button onclick="selectScenario('bar')" id="btn-bar"
+                                class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group" disabled><span
+                                    class="text-2xl grayscale group-hover:grayscale-0 transition">🪪</span><span
+                                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Bar/ID</span></button>
+                        </div>
+                        <div id="bar-notice" class="hidden text-center mt-3 text-xs text-zinc-600 italic">Photo ID display requires
+                            Carbon Series</div>
+                    </div>
+                </section>
+
+                <!-- FEATURE SPOTLIGHT: Seamless Entry with NFC Video -->
+                <section class="section-container bg-black/20 border-t border-zinc-900">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-light text-white uppercase tracking-widest">Universal Access</h2>
+                        <p class="text-zinc-500 text-sm mt-2">Unlock your world with a single tap.</p>
+                    </div>
+                    <div class="feature-spotlight group">
+                        <div class="w-full h-[400px] bg-zinc-900 relative overflow-hidden">
+                            <video autoplay loop muted playsinline class="object-cover w-full h-full">
+                                <source src="img/Video_Generation_Wallet_Unlocks_Vehicles.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="feature-caption">
+                            <h3 class="text-xl font-bold mb-1">Seamless Entry</h3>
+                            <p class="text-sm text-zinc-300">Compatible with Tesla, Rivian, and modern NFC-enabled vehicles.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REAL WORLD PROBLEMS -->
+                <section class="section-container bg-black/40 border-t border-zinc-900">
+                    <div class="max-w-6xl w-full">
+                        <h2 class="text-3xl font-light text-white mb-12 text-center"><span class="text-zinc-500">Real-World</span>
+                            <span class="text-white">Friction</span>
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="problem-card">
+                                <div class="flex justify-between items-start mb-4"><span class="badge badge-problem">Problem
+                                    01</span></div>
+                                <h3 class="text-xl text-white mb-2">Commuter Chaos</h3>
+                                <p class="text-sm text-zinc-400 mb-6">Fumbling through bags at busy turnstiles.</p>
+                                <div class="image-placeholder"><img src="img/The Commuter Crunch.png" alt="Commuter"></div>
+                                <div class="mt-6 pt-6 border-t border-white/5"><span
+                                    class="badge badge-solution mb-2 inline-block">Zing Solution</span>
+                                    <p class="text-sm text-white"><strong class="text-blue-400">Instant Tap.</strong> Always
+                                        accessible.</p>
+                                </div>
+                            </div>
+                            <div class="problem-card">
+                                <div class="flex justify-between items-start mb-4"><span class="badge badge-problem">Problem
+                                    02</span></div>
+                                <h3 class="text-xl text-white mb-2">Battery Anxiety</h3>
+                                <p class="text-sm text-zinc-400 mb-6">Phone dies before you can pay.</p>
+                                <div class="image-placeholder"><img src="img/Battery Anxiety.png" alt="Battery"></div>
+                                <div class="mt-6 pt-6 border-t border-white/5"><span
+                                    class="badge badge-solution mb-2 inline-block">Zing Solution</span>
+                                    <p class="text-sm text-white"><strong class="text-blue-400">18-Month Life.</strong> Works
+                                        offline.</p>
+                                </div>
+                            </div>
+                            <div class="problem-card">
+                                <div class="flex justify-between items-start mb-4"><span class="badge badge-problem">Problem
+                                    03</span></div>
+                                <h3 class="text-xl text-white mb-2">Access Jumble</h3>
+                                <p class="text-sm text-zinc-400 mb-6">Carrying multiple lanyards.</p>
+                                <div class="image-placeholder"><img src="img/Access Jumble.png" alt="Lanyards"></div>
+                                <div class="mt-6 pt-6 border-t border-white/5"><span
+                                    class="badge badge-solution mb-2 inline-block">Zing Solution</span>
+                                    <p class="text-sm text-white"><strong class="text-blue-400">Universal Cloning.</strong> All
+                                        cards in one.</p>
+                                </div>
+                            </div>
+                            <div class="problem-card">
+                                <div class="flex justify-between items-start mb-4"><span class="badge badge-problem">Problem
+                                    04</span></div>
+                                <h3 class="text-xl text-white mb-2">Wallet Explosion</h3>
+                                <p class="text-sm text-zinc-400 mb-6">Bulky, disorganized wallets.</p>
+                                <div class="image-placeholder"><img src="img/Wallet Explosion.png" alt="Wallet"></div>
+                                <div class="mt-6 pt-6 border-t border-white/5"><span
+                                    class="badge badge-solution mb-2 inline-block">Zing Solution</span>
+                                    <p class="text-sm text-white"><strong class="text-blue-400">Minimalist.</strong> Holds unlimited
+                                        cards.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3D ROADMAP -->
+                <section class="section-container bg-zinc-900/30 border-t border-zinc-900">
+                    <h2 class="text-3xl font-bold text-white mb-4 uppercase tracking-widest text-center">Development Roadmap</h2>
+                    <p class="text-zinc-500 text-sm mb-16 text-center">Our journey to revolutionize identity management</p>
+
+                    <div class="roadmap-3d max-w-5xl w-full py-16 relative">
+                        <div class="timeline-track"></div>
+
+                        <!-- Phase 1 -->
+                        <div class="timeline-item grid md:grid-cols-2 gap-8 mb-20">
+                            <div class="timeline-content">
+                                <span class="text-xs bg-blue-500 text-white px-2 py-1 rounded font-bold uppercase">Completed</span>
+                                <h3 class="text-2xl font-bold text-white mt-3">Phase 1: R&D</h3>
+                                <p class="text-sm text-zinc-400 mt-2">Q1-Q3 2024</p>
+                                <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+                                    <li>✓ Hardware prototyping & testing</li>
+                                    <li>✓ Patent filing (3 pending)</li>
+                                    <li>✓ NFC protocol development</li>
+                                    <li>✓ Security encryption standards</li>
+                                </ul>
+                            </div>
+                            <div class="hidden md:block"></div>
+                            <div class="timeline-dot bg-blue-500" style="color: #3b82f6;"></div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="timeline-item grid md:grid-cols-2 gap-8 mb-20">
+                            <div class="hidden md:block"></div>
+                            <div class="timeline-content">
+                                <span
+                                    class="text-xs bg-green-500 text-black px-2 py-1 rounded font-bold uppercase animate-pulse">Current
+                                    Phase</span>
+                                <h3 class="text-2xl font-bold text-white mt-3">Phase 2: B2B Pilot</h3>
+                                <p class="text-sm text-zinc-400 mt-2">Q4 2024 - Q1 2025</p>
+                                <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+                                    <li>→ Corporate partnership deals</li>
+                                    <li>→ 500-unit pilot production</li>
+                                    <li>→ Enterprise integration testing</li>
+                                    <li>→ User feedback analysis</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-dot bg-green-500 active" style="color: #22c55e;"></div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="timeline-item grid md:grid-cols-2 gap-8 mb-20">
+                            <div class="timeline-content opacity-80">
+                                <span
+                                    class="text-xs bg-zinc-700 text-zinc-400 px-2 py-1 rounded font-bold uppercase">Upcoming</span>
+                                <h3 class="text-2xl font-bold text-zinc-300 mt-3">Phase 3: Manufacturing</h3>
+                                <p class="text-sm text-zinc-500 mt-2">Q2 2025</p>
+                                <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+                                    <li>◦ Scale to 10,000 units/month</li>
+                                    <li>◦ Supply chain optimization</li>
+                                    <li>◦ Quality assurance protocols</li>
+                                    <li>◦ Distribution partnerships</li>
+                                </ul>
+                            </div>
+                            <div class="hidden md:block"></div>
+                            <div class="timeline-dot bg-zinc-600 border-2 border-zinc-500" style="color: #71717a;"></div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="timeline-item grid md:grid-cols-2 gap-8 mb-20">
+                            <div class="hidden md:block"></div>
+                            <div class="timeline-content opacity-70">
+                                <span class="text-xs bg-zinc-800 text-zinc-500 px-2 py-1 rounded font-bold uppercase">Planned</span>
+                                <h3 class="text-2xl font-bold text-zinc-400 mt-3">Phase 4: Public Beta</h3>
+                                <p class="text-sm text-zinc-500 mt-2">Q3 2025</p>
+                                <ul class="mt-4 space-y-2 text-sm text-zinc-500">
+                                    <li>◦ Limited public release (5K users)</li>
+                                    <li>◦ Mobile app launch (iOS/Android)</li>
+                                    <li>◦ Community feedback program</li>
+                                    <li>◦ Feature iteration cycles</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-dot bg-zinc-700 border-2 border-zinc-600" style="color: #52525b;"></div>
+                        </div>
+
+                        <!-- Phase 5 -->
+                        <div class="timeline-item grid md:grid-cols-2 gap-8">
+                            <div class="timeline-content opacity-60">
+                                <span class="text-xs bg-zinc-900 text-zinc-600 px-2 py-1 rounded font-bold uppercase">Vision</span>
+                                <h3 class="text-2xl font-bold text-zinc-500 mt-3">Phase 5: Global Launch</h3>
+                                <p class="text-sm text-zinc-600 mt-2">Q1 2026</p>
+                                <ul class="mt-4 space-y-2 text-sm text-zinc-600">
+                                    <li>◦ Public availability worldwide</li>
+                                    <li>◦ Marketing campaign rollout</li>
+                                    <li>◦ Retail partnerships (Apple, Best Buy)</li>
+                                    <li>◦ Series A funding round</li>
+                                </ul>
+                            </div>
+                            <div class="hidden md:block"></div>
+                            <div class="timeline-dot bg-zinc-800 border-2 border-zinc-700" style="color: #3f3f46;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PREMIUM FOOTER -->
+                <footer class="relative border-t border-zinc-900 bg-black overflow-hidden">
+                    <div class="absolute inset-0 opacity-10">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-green-500/20 to-purple-500/20"></div>
+                    </div>
+
+                    <div class="relative max-w-6xl mx-auto px-6 py-16">
+                        <div class="text-center mb-12">
+                            <h2 class="text-5xl md:text-6xl font-bold mb-3">
+                                <span class="logo-shimmer">ZING</span>
+                            </h2>
+                            <p class="text-zinc-400 text-sm uppercase tracking-[0.3em]">One Card. Infinite Access.</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8 mb-12 text-center md:text-left">
+                            <div>
+                                <h3 class="text-white font-semibold mb-3 uppercase tracking-wider text-sm">Product</h3>
+                                <ul class="space-y-2 text-zinc-500 text-sm">
+                                    <li><a href="#" class="hover:text-white transition">Alpha Series</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Carbon Series</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Features</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-semibold mb-3 uppercase tracking-wider text-sm">Company</h3>
+                                <ul class="space-y-2 text-zinc-500 text-sm">
+                                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Roadmap</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-semibold mb-3 uppercase tracking-wider text-sm">Legal</h3>
+                                <ul class="space-y-2 text-zinc-500 text-sm">
+                                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Security</a></li>
+                                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                            <p class="text-[11px] text-zinc-600 uppercase tracking-widest">
+                                Concept by <span class="text-zinc-400 font-semibold">Zing Tech Inc</span>
+                            </p>
+                            <p class="text-[11px] text-zinc-600">
+                                Founded by <span class="text-zinc-400 font-semibold">Jagadeesh & Rajesh</span>
+                            </p>
+                            <p class="text-[10px] text-zinc-700">© 2024 Zing Technologies Inc. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+
+                <script>
+                    let currentModel = 'alpha';
+                    const scenarios = {
+                        alpha: {
+                        coffee: {line1: "STARBUCKS", line2: "VISA **** 8842", line3: "$5.40 OK", type: "payment" },
+                    tesla: {line1: "TESLA MODEL S", line2: "DRIVER 1", line3: "UNLOCKED", type: "access" },
+                    office: {line1: "APPLE PARK", line2: "LEVEL 4 LABS", line3: "ACCESS GRANTED", type: "access" },
+                    airport: {line1: "LHR -> JFK", line2: "BA 117 | 4A", line3: "BOARDING", type: "id" }
+            },
+                    carbon: {
+                        coffee: {text: "Starbucks", sub: "$5.40 - Paid" },
+                    tesla: {text: "Tesla Model S", sub: "Unlocked" },
+                    office: {text: "HQ Access", sub: "Level 4 Granted" },
+                    airport: {text: "Gate 4A", sub: "Boarding Pass" },
+                    bar: {text: "California DL", sub: "Age Verified: 21+", hasPhoto: true }
+            }
+        };
+                    let currentScenario = 'coffee', isProcessing = false;
+
+                    function switchModel(model) {
+                        currentModel = model;
+                    document.getElementById('model-alpha').classList.toggle('selected', model === 'alpha');
+                    document.getElementById('model-carbon').classList.toggle('selected', model === 'carbon');
+                    document.getElementById('alpha-card').classList.toggle('hidden', model !== 'alpha');
+                    document.getElementById('carbon-card').classList.toggle('hidden', model !== 'carbon');
+
+                    const barBtn = document.getElementById('btn-bar');
+                    const barNotice = document.getElementById('bar-notice');
+                    if (model === 'alpha') {
+                        barBtn.disabled = true;
+                    barNotice.classList.remove('hidden');
+                    if (currentScenario === 'bar') selectScenario('coffee');
+            } else {
+                        barBtn.disabled = false;
+                    barNotice.classList.add('hidden');
+            }
+
+                    resetCard(model);
+        }
+
+                    function selectScenario(key) {
+            if (key === 'bar' && currentModel === 'alpha') return;
+                    currentScenario = key;
+            document.querySelectorAll('.scenario-btn').forEach(btn => btn.classList.remove('active'));
+                    document.getElementById(`btn-${key}`).classList.add('active');
+                    resetCard(currentModel);
+        }
+
+                    function resetCard(model) {
+            if (model === 'alpha') {
+                const led = document.getElementById('led-alpha');
+                    const content = document.getElementById('screen-content-alpha');
+                    const sensor = document.getElementById('sensor-container-alpha');
+                    led.className = 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full led-off transition-all duration-300 mr-1 mb-1';
+                    sensor.classList.remove('sensor-active');
+                    content.innerHTML = `<span class="text-[9px] font-bold uppercase tracking-widest mb-1 text-zinc-500">Zing OS</span><div class="w-6 h-[1px] bg-zinc-400 mb-2"></div><span class="text-[10px] tracking-widest text-zinc-900 font-semibold">LOCKED</span>`;
+            } else {
+                const content = document.getElementByapId('screen-content-carbon');
+                    const sensor = document.getElementById('sensor-container-carbon');
+                    sensor.classList.remove('sensor-active');
+                    content.innerHTML = `<h3 class="text-white font-medium tracking-wide text-lg">Zing Wallet</h3><p class="text-[10px] text-green-400 uppercase tracking-wider">- Active -</p>`;
+            }
+        }
+
+                    function handleTouch(model) {
+            if (isProcessing) return;
+                    isProcessing = true;
+
+                    if (model === 'alpha') {
+                const led = document.getElementById('led-alpha');
+                    const screen = document.getElementById('e-ink-alpha');
+                    const content = document.getElementById('screen-content-alpha');
+                    const sensorContainer = document.getElementById('sensor-container-alpha');
+                    const sensor = document.getElementById('sensor-surface-alpha');
+
+                    sensorContainer.classList.add('sensor-active');
+                    led.className = 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full led-yellow animate-blink-fast mr-1 mb-1';
+                    content.innerHTML = `<div class="flex flex-col items-center justify-center"><span class="text-[8px] font-mono mb-1 tracking-wider">VERIFYING</span><div class="w-6 h-6 border-2 border-zinc-400 border-t-black rounded-full animate-spin"></div></div>`;
+                    sensor.classList.add('scanning');
+
+                setTimeout(() => {
+                        sensor.classList.remove('scanning');
+                    sensorContainer.classList.remove('sensor-active');
+                    led.className = 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full led-blue transition-all duration-300 mr-1 mb-1 shadow-[0_0_15px_rgba(59,130,246,0.9)]';
+                    const data = scenarios.alpha[currentScenario];
+                    let innerHTML = '';
+                    if (data.type === 'payment') {innerHTML = `<div class="flex flex-col items-center w-full text-center"><span class="text-[9px] font-bold uppercase tracking-wide truncate w-full mb-1">${data.line1}</span><div class="border border-black px-1 rounded mb-1"><span class="text-[8px] font-bold">PAY</span></div><span class="text-[10px] font-mono font-bold border-t border-zinc-400 pt-1 w-full">${data.line3}</span></div>`; } else if (data.type === 'access') {innerHTML = `<div class="flex flex-col items-center w-full text-center"><span class="text-[7px] font-bold tracking-tight uppercase text-zinc-600 mb-0.5">${data.line1}</span><div class="text-[10px] font-black my-0 text-zinc-900 leading-tight uppercase mb-1">${data.line2}</div><div class="bg-black text-white text-[7px] px-1.5 py-0.5 rounded-sm uppercase tracking-wider">${data.line3}</div></div>`; } else {innerHTML = `<div class="flex flex-col items-center w-full text-center gap-0.5"><div class="flex items-center gap-1 mb-1"><div class="w-1 h-1 bg-black rounded-full"></div><span class="text-[8px] font-bold tracking-tight uppercase">${data.line1}</span><div class="w-1 h-1 bg-black rounded-full"></div></div><span class="text-[12px] font-mono font-bold uppercase leading-none">${data.line2}</span><span class="text-[7px] uppercase mt-1 tracking-widest text-zinc-600">${data.line3}</span></div>`; }
+                    screen.classList.add('refreshing');
+                    setTimeout(() => {content.innerHTML = innerHTML; setTimeout(() => {screen.classList.remove('refreshing'); }, 300); }, 300);
+                    isProcessing = false;
+                    setTimeout(() => resetCard('alpha'), 4000);
+                }, 1200);
+            } else {
+                const content = document.getElementById('screen-content-carbon');
+                    const sensorContainer = document.getElementById('sensor-container-carbon');
+
+                    sensorContainer.classList.add('sensor-active');
+                    content.innerHTML = `<div class="flex flex-col items-center gap-1"><p class="text-[10px] text-zinc-400 font-mono tracking-widest">VERIFYING</p><div class="flex gap-1"><div class="w-1 h-1 bg-green-500 rounded-full animate-bounce"></div><div class="w-1 h-1 bg-green-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div><div class="w-1 h-1 bg-green-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div></div></div>`;
+
+                setTimeout(() => {
+                    const data = scenarios.carbon[currentScenario];
+                    content.innerHTML = `<div class="text-center"><h3 class="text-white font-bold text-xl">${data.text}</h3><div class="inline-block px-2 py-0.5 mt-1 bg-green-500/20 border border-green-500/30 rounded text-[9px] text-green-400 uppercase font-bold tracking-wide">${data.sub}</div></div>`;
+                    isProcessing = false;
+                    setTimeout(() => resetCard('carbon'), 3000);
+                }, 1200);
+            }
+        }
+
+        resetCard('alpha');
+    </script>
+    </body>
+
+</html>
