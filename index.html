@@ -31,7 +31,34 @@
             }
         }
     </script>
-    <style>
+            <style>
+            @keyframes scrollID {
+                0% { transform: translateY(0); }
+            @keyframes cardThrow {
+                0% { transform: translateX(-200%) translateY(100%) rotate(-45deg) scale(0.5); opacity: 0; }
+                60% { transform: translateX(0) translateY(-20px) rotate(5deg) scale(1.05); opacity: 1; }
+                80% { transform: translateX(0) translateY(10px) rotate(-2deg) scale(0.98); }
+                100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            }
+            @keyframes dustParticle {
+                0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+                100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+            }
+            .card-entrance { animation: cardThrow 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+            .dust-particle {
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.6);
+                border-radius: 50%;
+                pointer-events: none;
+                animation: dustParticle 0.8s ease-out forwards;
+            }
+                50% { transform: translateY(-20%); }
+                100% { transform: translateY(0); }
+            }
+        </style>
+<style>
         html {
             scroll-behavior: smooth;
         }
@@ -554,6 +581,109 @@
             <h1 class="text-4xl md:text-5xl font-bold tracking-tight"><span class="logo-shimmer">ZING</span></h1>
             <p class="text-xs text-zinc-400 uppercase tracking-widest mt-1">One Card. Infinite Access.</p>
         </div>
+
+        <!-- ABOUT US STORY OVERLAY - MATRIX STYLE -->
+                <style>
+            @keyframes scrollID {
+                0% { transform: translateY(0); }
+            @keyframes cardThrow {
+                0% { transform: translateX(-200%) translateY(100%) rotate(-45deg) scale(0.5); opacity: 0; }
+                60% { transform: translateX(0) translateY(-20px) rotate(5deg) scale(1.05); opacity: 1; }
+                80% { transform: translateX(0) translateY(10px) rotate(-2deg) scale(0.98); }
+                100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            }
+            @keyframes dustParticle {
+                0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+                100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+            }
+            .card-entrance { animation: cardThrow 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+            .dust-particle {
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.6);
+                border-radius: 50%;
+                pointer-events: none;
+                animation: dustParticle 0.8s ease-out forwards;
+            }
+                50% { transform: translateY(-20%); }
+                100% { transform: translateY(0); }
+            }
+        </style>
+<style>
+            @keyframes typewriter {
+                from {
+                    width: 0;
+                }
+
+                to {
+                    width: 100%;
+                    border-right-color: transparent;
+                }
+            }
+
+            @keyframes blink-cursor {
+
+                from,
+                to {
+                    border-color: transparent;
+                }
+
+                50% {
+                    border-color: #22c55e;
+                }
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+
+                to {
+                    opacity: 1;
+                }
+            }
+        </style>
+        <div class="absolute top-[10%] right-[3%] max-w-[650px] bg-black/92 backdrop-blur-none border-0 rounded-lg p-8 font-mono text-green-400 z-[25] hidden md:block"
+            style="box-shadow: 0 0 30px rgba(34, 197, 94, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.5);">
+            <div class="text-[1.4rem] tracking-widest mb-4 text-green-400 uppercase"
+                style="opacity: 0; animation: fadeIn 0.5s ease-in forwards;">
+                // FOUNDING_STORY_
+            </div>
+            <div class="overflow-hidden typing-cursor whitespace-nowrap text-[1.6rem] leading-relaxed font-bold text-white"
+                style="width: 0; animation: typewriter 3s steps(60) 1s forwards;">
+                Two engineers. One vision. Infinity.
+            </div>
+            <div class="text-[1.2rem] leading-relaxed text-zinc-300 mt-4"
+                style="opacity: 0; animation: fadeIn 1s ease-in 3.5s forwards;">
+                <p class="mb-2">
+                    <span class="text-green-400 font-semibold">Jagadeesh</span> (MS Robotics, UMD College Park) &amp;
+                    <span class="text-green-400 font-semibold">Rajesh</span> (MS Engineering Design, IIT Madras)—friends
+                    since
+                    their Mechatronics undergrad—turned frustration into innovation.
+                </p>
+                <p class="mb-2">
+                    During a late-night discussion about career growth, they realized a common pain:
+                    <em class="text-red-400">wallet chaos</em>. Keys, cards, badges—scattered everywhere.
+                </p>
+                <p class="mb-2">
+                    What started as a complaint became a mission: <strong class="text-white">consolidate everything into
+                        one secure,
+                        NFC-enabled device</strong>. No cloud. No tracking. Pure user-owned access.
+                </p>
+                <p class="flex flex-wrap gap-1 mb-3">
+                    <span
+                        class="inline-block bg-green-500/10 border-0 px-2 py-0.5 rounded text-[1.1rem] text-green-400">PROTOTYPE_IN_DEV</span>
+                    <span
+                        class="inline-block bg-green-500/10 border-0 px-2 py-0.5 rounded text-[1.1rem] text-green-400">NFC_EMULATION</span>
+                    <span
+                        class="inline-block bg-green-500/10 border-0 px-2 py-0.5 rounded text-[1.1rem] text-green-400">CONCEPT_STAGE</span>
+                </p>
+                <p class="mt-3 text-xs italic opacity-70">
+                    > Founded 2024 Deep tech meets real-world UX
+                </p>
+            </div>
+        </div>
         <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none">
         </div>
     </section>
@@ -561,22 +691,22 @@
     <!-- INTERACTIVE DEMO -->
     <section class="section-container border-t border-zinc-900">
         <div class="text-center mb-6">
-            <h2 class="text-xl font-light text-zinc-400">Interactive Demo</h2>
-            <p class="text-sm text-zinc-500 mt-3 max-w-lg mx-auto">Select a card model, choose a scenario, and tap the
+            <h2 class="text-3xl font-light text-zinc-400">Interactive Demo</h2>
+            <p class="text-lg text-zinc-500 mt-3 max-w-2xl mx-auto">Select a card model, choose a scenario, and tap the
                 sensor</p>
         </div>
 
         <!-- MODEL SELECTOR -->
         <div class="flex gap-3 mb-8">
             <button onclick="switchModel('alpha')" id="model-alpha"
-                class="model-toggle selected px-6 py-3 rounded-xl font-medium text-sm uppercase tracking-wider">
+                class="model-toggle selected px-8 py-4 rounded-xl font-medium text-lg uppercase tracking-wider">
                 <div class="font-bold">Alpha Series</div>
-                <div class="text-[10px] opacity-70">Base Model</div>
+                <div class="text-[13px] opacity-70">Base Model</div>
             </button>
             <button onclick="switchModel('carbon')" id="model-carbon"
-                class="model-toggle px-6 py-3 rounded-xl font-medium text-sm uppercase tracking-wider">
+                class="model-toggle px-8 py-4 rounded-xl font-medium text-lg uppercase tracking-wider">
                 <div class="font-bold">Carbon Series</div>
-                <div class="text-[10px] opacity-70">Premium + Photo ID</div>
+                <div class="text-[13px] opacity-70">Premium + Photo ID</div>
             </button>
         </div>
 
@@ -634,7 +764,7 @@
 
         <!-- CARBON CARD -->
         <div id="carbon-card" class="perspective-1000 mb-8 hidden" style="perspective: 1200px;">
-            <div class="card-body card-split-design" style="width: 400px; height: 252px; transform-style: preserve-3d;">
+            <div class="card-body card-split-design" style="width: 500px; height: 315px; transform-style: preserve-3d;">
                 <div class="card-screen">
                     <div
                         class="absolute top-4 left-4 w-8 h-6 bg-gradient-to-br from-zinc-400 to-zinc-600 rounded flex items-center justify-center opacity-80">
@@ -666,32 +796,32 @@
         <!-- SCENARIO SELECTOR -->
         <div class="dock-panel rounded-3xl p-3 w-full max-w-2xl">
             <div class="flex items-center justify-between px-5 py-3 border-b border-white/5 mb-3">
-                <span class="text-sm font-mono text-zinc-400 uppercase tracking-widest">Scenario Deck</span>
+                <span class="text-lg font-mono text-zinc-400 uppercase tracking-widest">Scenario Deck</span>
                 <div class="flex gap-1.5">
                     <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
                 </div>
             </div>
             <div id="scenario-grid" class="grid grid-cols-4 gap-3 p-2">
                 <button onclick="selectScenario('coffee')" id="btn-coffee"
-                    class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group active"><span
-                        class="text-2xl grayscale group-hover:grayscale-0 transition">☕</span><span
-                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Cafe</span></button>
+                    class="scenario-btn p-6 rounded-xl flex flex-col items-center gap-2 group active"><span
+                        class="text-4xl grayscale group-hover:grayscale-0 transition">☕</span><span
+                        class="text-base font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Cafe</span></button>
                 <button onclick="selectScenario('tesla')" id="btn-tesla"
-                    class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group"><span
-                        class="text-2xl grayscale group-hover:grayscale-0 transition">🚗</span><span
-                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Auto</span></button>
+                    class="scenario-btn p-6 rounded-xl flex flex-col items-center gap-2 group"><span
+                        class="text-4xl grayscale group-hover:grayscale-0 transition">🚗</span><span
+                        class="text-base font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Auto</span></button>
                 <button onclick="selectScenario('office')" id="btn-office"
-                    class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group"><span
-                        class="text-2xl grayscale group-hover:grayscale-0 transition">🏢</span><span
-                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Work</span></button>
+                    class="scenario-btn p-6 rounded-xl flex flex-col items-center gap-2 group"><span
+                        class="text-4xl grayscale group-hover:grayscale-0 transition">🏢</span><span
+                        class="text-base font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Work</span></button>
                 <button onclick="selectScenario('airport')" id="btn-airport"
-                    class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group"><span
-                        class="text-2xl grayscale group-hover:grayscale-0 transition">✈️</span><span
-                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Travel</span></button>
+                    class="scenario-btn p-6 rounded-xl flex flex-col items-center gap-2 group"><span
+                        class="text-4xl grayscale group-hover:grayscale-0 transition">✈️</span><span
+                        class="text-base font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Travel</span></button>
                 <button onclick="selectScenario('bar')" id="btn-bar"
-                    class="scenario-btn p-4 rounded-xl flex flex-col items-center gap-2 group" disabled><span
-                        class="text-2xl grayscale group-hover:grayscale-0 transition">🪪</span><span
-                        class="text-xs font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Bar/ID</span></button>
+                    class="scenario-btn p-6 rounded-xl flex flex-col items-center gap-2 group" disabled><span
+                        class="text-4xl grayscale group-hover:grayscale-0 transition">🪪</span><span
+                        class="text-base font-medium text-zinc-400 group-hover:text-white uppercase tracking-wide">Bar/ID</span></button>
             </div>
             <div id="bar-notice" class="hidden text-center mt-3 text-xs text-zinc-600 italic">Photo ID display requires
                 Carbon Series</div>
@@ -700,27 +830,33 @@
 
     <!-- FEATURE SPOTLIGHT: Seamless Entry with NFC Video -->
     <section class="section-container bg-black/20 border-t border-zinc-900">
+        <!-- Animated Tech Background -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-blue-500 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-20 w-40 h-40 bg-green-500 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/4 w-24 h-24 bg-purple-500 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
         <div class="text-center mb-8">
-            <h2 class="text-2xl font-light text-white uppercase tracking-widest">Universal Access</h2>
-            <p class="text-zinc-500 text-sm mt-2">Unlock your world with a single tap.</p>
+            <h2 class="text-5xl font-light text-white uppercase tracking-widest">Universal Access</h2>
+            <p class="text-zinc-400 text-xl mt-4">Unlock your world with a single tap.</p>
         </div>
         <div class="feature-spotlight group">
-            <div class="w-full h-[400px] bg-zinc-900 relative overflow-hidden">
-                <video autoplay loop muted playsinline class="object-cover w-full h-full">
+            <div class="w-full aspect-video bg-zinc-900 relative overflow-hidden">
+                <video autoplay loop muted playsinline class="object-cover w-full h-full scale-110 -translate-y-2" style="clip-path: inset(0 0 3% 0);">
                     <source src="img/Video_Generation_Wallet_Unlocks_Vehicles.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
             </div>
             <div class="feature-caption">
-                <h3 class="text-xl font-bold mb-1">Seamless Entry</h3>
-                <p class="text-sm text-zinc-300">Compatible with Tesla, Rivian, and modern NFC-enabled vehicles.</p>
+                <h3 class="text-3xl font-bold mb-2">Seamless Entry</h3>
+                <p class="text-lg text-zinc-300">Compatible with Tesla, Rivian, and modern NFC-enabled vehicles.</p>
             </div>
         </div>
     </section>
 
     <!-- REAL WORLD PROBLEMS -->
     <section class="section-container bg-black/40 border-t border-zinc-900">
-        <div class="max-w-6xl w-full">
+        <div class="max-w-7xl w-full w-full">
             <h2 class="text-3xl font-light text-white mb-12 text-center"><span class="text-zinc-500">Real-World</span>
                 <span class="text-white">Friction</span>
             </h2>
@@ -788,37 +924,38 @@
             <!-- Phase 1 -->
             <div class="timeline-item grid md:grid-cols-2 gap-8 mb-20">
                 <div class="timeline-content">
-                    <span class="text-xs bg-blue-500 text-white px-2 py-1 rounded font-bold uppercase">Completed</span>
+                    <span
+                        class="text-xs bg-green-500 text-black px-2 py-1 rounded font-bold uppercase animate-pulse">Current
+                        Phase</span>
                     <h3 class="text-2xl font-bold text-white mt-3">Phase 1: R&D</h3>
                     <p class="text-sm text-zinc-400 mt-2">Q1-Q3 2024</p>
-                    <ul class="mt-4 space-y-2 text-sm text-zinc-300">
-                        <li>✓ Hardware prototyping & testing</li>
-                        <li>✓ Patent filing (3 pending)</li>
-                        <li>✓ NFC protocol development</li>
-                        <li>✓ Security encryption standards</li>
+                    <ul class="mt-4 space-y-2 text-lg text-zinc-300">
+                        <li>→ Hardware prototyping & testing</li>
+                        <li>→ Patent filing (3 pending)</li>
+                        <li>→ NFC protocol development</li>
+                        <li>→ Security encryption standards</li>
                     </ul>
                 </div>
                 <div class="hidden md:block"></div>
-                <div class="timeline-dot bg-blue-500" style="color: #3b82f6;"></div>
+                <div class="timeline-dot bg-green-500 active" style="color: #22c55e;"></div>
             </div>
 
             <!-- Phase 2 -->
             <div class="timeline-item grid md:grid-cols-2 gap-8 mb-20">
                 <div class="hidden md:block"></div>
                 <div class="timeline-content">
-                    <span
-                        class="text-xs bg-green-500 text-black px-2 py-1 rounded font-bold uppercase animate-pulse">Current
-                        Phase</span>
-                    <h3 class="text-2xl font-bold text-white mt-3">Phase 2: B2B Pilot</h3>
-                    <p class="text-sm text-zinc-400 mt-2">Q4 2024 - Q1 2025</p>
-                    <ul class="mt-4 space-y-2 text-sm text-zinc-300">
-                        <li>→ Corporate partnership deals</li>
-                        <li>→ 500-unit pilot production</li>
-                        <li>→ Enterprise integration testing</li>
-                        <li>→ User feedback analysis</li>
+                    <span class="text-xs bg-zinc-700 text-zinc-400 px-2 py-1 rounded font-bold uppercase">Upcoming
+                    </span>
+                    <h3 class="text-2xl font-bold text-zinc-300 mt-3">Phase 2: B2B Pilot</h3>
+                    <p class="text-sm text-zinc-500 mt-2">Q4 2024 - Q1 2025</p>
+                    <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+                        <li>◦ Corporate partnership deals</li>
+                        <li>◦ 500-unit pilot production</li>
+                        <li>◦ Enterprise integration testing</li>
+                        <li>◦ User feedback analysis</li>
                     </ul>
                 </div>
-                <div class="timeline-dot bg-green-500 active" style="color: #22c55e;"></div>
+                <div class="timeline-dot bg-zinc-600 border-2 border-zinc-500" style="color: #71717a;"></div>
             </div>
 
             <!-- Phase 3 -->
@@ -881,7 +1018,7 @@
             <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-green-500/20 to-purple-500/20"></div>
         </div>
 
-        <div class="relative max-w-6xl mx-auto px-6 py-16">
+        <div class="relative max-w-7xl w-full mx-auto px-6 py-16">
             <div class="text-center mb-12">
                 <h2 class="text-5xl md:text-6xl font-bold mb-3">
                     <span class="logo-shimmer">ZING</span>
@@ -950,12 +1087,39 @@
         };
         let currentScenario = 'coffee', isProcessing = false;
 
-        function switchModel(model) {
+        
+        function createDustEffect(cardElement) {
+            const rect = cardElement.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 12; i++) {
+                const dust = document.createElement('div');
+                dust.className = 'dust-particle';
+                const angle = (Math.PI * 2 * i) / 12;
+                const distance = 30 + Math.random() * 20;
+                dust.style.left = centerX + 'px';
+                dust.style.top = centerY + 'px';
+                dust.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                dust.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                document.body.appendChild(dust);
+                setTimeout(() => dust.remove(), 800);
+            }
+        }
+function switchModel(model) {
             currentModel = model;
             document.getElementById('model-alpha').classList.toggle('selected', model === 'alpha');
             document.getElementById('model-carbon').classList.toggle('selected', model === 'carbon');
             document.getElementById('alpha-card').classList.toggle('hidden', model !== 'alpha');
             document.getElementById('carbon-card').classList.toggle('hidden', model !== 'carbon');
+            
+            const activeCard = document.getElementById(model + '-card');
+            if (!activeCard.classList.contains('hidden')) {
+                activeCard.classList.remove('card-entrance');
+                void activeCard.offsetWidth;
+                activeCard.classList.add('card-entrance');
+                setTimeout(() => createDustEffect(activeCard), 1200);
+            }
 
             const barBtn = document.getElementById('btn-bar');
             const barNotice = document.getElementById('bar-notice');
@@ -988,7 +1152,7 @@
                 sensor.classList.remove('sensor-active');
                 content.innerHTML = `<span class="text-[9px] font-bold uppercase tracking-widest mb-1 text-zinc-500">Zing OS</span><div class="w-6 h-[1px] bg-zinc-400 mb-2"></div><span class="text-[10px] tracking-widest text-zinc-900 font-semibold">LOCKED</span>`;
             } else {
-                const content = document.getElementByapId('screen-content-carbon');
+                const content = document.getElementById('screen-content-carbon');
                 const sensor = document.getElementById('sensor-container-carbon');
                 sensor.classList.remove('sensor-active');
                 content.innerHTML = `<h3 class="text-white font-medium tracking-wide text-lg">Zing Wallet</h3><p class="text-[10px] text-green-400 uppercase tracking-wider">- Active -</p>`;
@@ -1032,15 +1196,40 @@
 
                 setTimeout(() => {
                     const data = scenarios.carbon[currentScenario];
-                    content.innerHTML = `<div class="text-center"><h3 class="text-white font-bold text-xl">${data.text}</h3><div class="inline-block px-2 py-0.5 mt-1 bg-green-500/20 border border-green-500/30 rounded text-[9px] text-green-400 uppercase font-bold tracking-wide">${data.sub}</div></div>`;
+                    if (currentScenario === 'bar' && data.hasPhoto) {
+                        content.innerHTML = `<div class="relative w-full h-full overflow-hidden"><img src="img/photo_id.png" alt="Photo ID" class="w-full h-auto object-contain" style="animation: scrollID 5s ease-in-out forwards;" /></div>`;
+                    } else {
+                        content.innerHTML = `<div class="text-center"><h3 class="text-white font-bold text-xl">${data.text}</h3><div class="inline-block px-2 py-0.5 mt-1 bg-green-500/20 border-0 rounded text-[9px] text-green-400 uppercase font-bold tracking-wide">${data.sub}</div></div>`;
+                    }
                     isProcessing = false;
-                    setTimeout(() => resetCard('carbon'), 3000);
+                    setTimeout(() => resetCard('carbon'), currentScenario === 'bar' ? 5000 : 3000);
                 }, 1200);
             }
         }
 
         resetCard('alpha');
+        // Trigger initial card entrance animation
+        setTimeout(() => {
+            const alphaCard = document.getElementById('alpha-card');
+            alphaCard.classList.add('card-entrance');
+            setTimeout(() => createDustEffect(alphaCard), 1200);
+        }, 100);
     </script>
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
